@@ -1,5 +1,6 @@
 # Only the CLI and its documentation belong here. Keep local history out of Git.
 *
+!/LICENSE
 !/.gitignore
 !/README.md
 !/recall.mjs

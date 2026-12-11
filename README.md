@@ -12,10 +12,10 @@ recall sessions --harness codex --limit 5
 
 ## Install on a Mac
 
-Use a recent Node.js release with built-in SQLite and Zstandard support. Tested with Node 22.23.2. There are no packages to install. Use GitHub CLI signed in to an account with access to this repository.
+Use a recent Node.js release with built-in SQLite and Zstandard support. Tested with Node 22.23.2. There are no packages to install. The install commands use Git.
 
 ```sh
-gh repo clone alexmarchant/recall "$HOME/recall"
+git clone https://github.com/alexmarchant/recall.git "$HOME/recall"
 cd "$HOME/recall"
 mkdir -p "$HOME/.local/bin"
 ln -s "$PWD/recall.mjs" "$HOME/.local/bin/recall"
@@ -84,3 +84,7 @@ and date, then verify the conclusion against current code. Use `--kind all` for
 tool output and `recall --help` for more options. Keep session history private
 and out of shared files and pull requests.
 ```
+
+## License
+
+[MIT](LICENSE)
