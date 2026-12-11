@@ -1,31 +1,7 @@
 #!/usr/bin/env -S node --no-warnings=ExperimentalWarning
-// recall — search local Claude Code and Codex sessions across all working directories.
-//
-// One private SQLite index lives at ~/.local/share/recall/sessions.db. Each session keeps
-// its working directory in sessions.cwd. No project list or per-folder setup is needed.
-// Sources are ~/.claude/projects and ~/.codex/{sessions,archived_sessions}, including
-// compressed Codex rollouts. CLAUDE_CONFIG_DIR and CODEX_HOME override the source roots.
-// RECALL_DB overrides the database path. Keep the index local. It includes pasted data.
-//
-// Setup from this script's directory (Node 22 with built-in SQLite and Zstandard, no packages)
-//   mkdir -p ~/.local/bin
-//   chmod +x recall.mjs && ln -s "$PWD/recall.mjs" ~/.local/bin/recall
-//   recall sync
-//   recall --help
-//
-// The first sync builds the index from available transcripts. Later commands refresh changed
-// transcripts automatically. With read-only access, queries warn and use the last synced index.
-// Run recall sync with write access to catch up. Help does not open the database.
-//
-// Optional guidance to copy into personal Claude Code or Codex instructions
-//
-//   ## Past sessions
-//   Before asking me to repeat a past decision or diagnosis, run `recall search <terms>`.
-//   Follow a promising hit with the `recall read …` command it prints. Search spans all
-//   folders and both agents. Check the folder and date, then verify against current code.
-//   Use `--harness claude` or `--harness codex` to narrow results. Use `--kind all` to
-//   include tool calls and output. See `recall --help` for the full command list and schema.
-//   Keep session history private and out of shared files and pull requests.
+// recall — search local Claude Code and Codex sessions.
+// Requires Node 22 with SQLite and Zstandard support. No dependencies.
+// See README.md for setup and `recall --help` for usage.
 
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
